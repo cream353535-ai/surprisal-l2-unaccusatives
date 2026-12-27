@@ -9,7 +9,8 @@
 # Run from the repository root: Rscript scripts/revision_sensitivity_analyses.R > results/revision_sensitivity_analyses.txt
 suppressPackageStartupMessages({library(lme4);library(lmerTest);library(dplyr)})
 options(width=200, dplyr.summarise.inform=FALSE)
-w <- read.csv("data/human_rt_all_trials.csv") %>% rename(pres=presentation)
+w <- read.csv("data/human_rt_all_trials.csv") %>% rename(pres=presentation) %>%
+  mutate(correct=case_when(type=="filler_gram" ~ as.numeric(accepted==1), type=="filler_ungram" ~ as.numeric(accepted==0), TRUE ~ NA_real_))  # filler judgment accuracy
 fa <- w %>% filter(type!="target") %>% distinct(subject,item,type,correct) %>% group_by(subject) %>% summarise(facc=mean(correct))
 cat("filler acc quantiles:", round(quantile(fa$facc,c(0,.25,.5,.75,1)),3), " n<=.50:", sum(fa$facc<=.5), " n<.60:", sum(fa$facc<.6), "\n")
 it <- w %>% filter(type!="target") %>% distinct(subject,item,type,correct) %>% group_by(type,item) %>% summarise(acc=round(mean(correct),2))
