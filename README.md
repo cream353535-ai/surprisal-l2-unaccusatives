@@ -15,7 +15,7 @@ SmolLM2 135M/360M/1.7B) on 32 English garden-path sentences crossing **subject a
 
 ```
 data/
-  stimuli.csv                   32 target sentences with condition coding (from Nelson et al., 2021, Exp. 1)
+  stimuli.csv                   32 target sentences with condition coding (from Nelson, 2021, Exp. 1)
   human_rt_trials_pos4-8.csv    trial-level reading times at word positions 4-8 (Verb, Det, NP2, was, being)
   surprisal_long.csv            word-level surprisal and entropy for all six models (output of compute_surprisal.py)
 scripts/
@@ -77,7 +77,7 @@ Which result table corresponds to which table/figure in the paper:
 ## Stimuli
 
 The target and filler sentences are taken verbatim from Appendix A (Experiment 1) of
-Nelson, M. J., et al. (2021). Only the 32 target sentences are redistributed here; see the paper for
+Nelson, P. (2021). Animacy and intransitivity in sentence processing [Doctoral dissertation, University of South Carolina]. Only the 32 target sentences are redistributed here; see the paper for
 the full citation.
 
 ## Citation

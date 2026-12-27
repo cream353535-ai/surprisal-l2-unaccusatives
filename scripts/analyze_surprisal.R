@@ -149,11 +149,12 @@ write_tbl(loo, "04d_leave_one_pair_out_animacy")
 lm_cue_effects <- function(dv) {
   bind_rows(lapply(models, function(mk) bind_rows(lapply(POS, function(p) {
     d <- sur %>% filter(model == mk, position == p)
-    f <- lm(as.formula(paste(dv, "~ anim * alt")), data = d)
+    # mixed model with a random intercept for sentence pair (the model reported in Appendix Table A3)
+    f <- lmerTest::lmer(as.formula(paste(dv, "~ anim * alt + (1 | pair)")), data = d)
     cf <- summary(f)$coefficients
     data.frame(model = mk, position = p, effect = c("animacy", "alternation", "interaction"),
-               b = cf[c("anim", "alt", "anim:alt"), 1], t = cf[c("anim", "alt", "anim:alt"), 3],
-               p = cf[c("anim", "alt", "anim:alt"), 4])
+               b = cf[c("anim", "alt", "anim:alt"), "Estimate"], t = cf[c("anim", "alt", "anim:alt"), "t value"],
+               p = cf[c("anim", "alt", "anim:alt"), "Pr(>|t|)"])
   }))))
 }
 write_tbl(lm_cue_effects("surprisal"), "05a_surprisal_cue_effects_by_model")
