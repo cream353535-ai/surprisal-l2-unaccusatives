@@ -26,3 +26,8 @@ All 64 sentences in the format of stimuli.csv, for computing surprisal on target
 ## surprisal_long.csv, surprisal_fillers.csv, lm_words_all.csv
 Word-level surprisal and entropy (bits) from the six language models for the 32 target sentences (surprisal_long.csv) and the 32 filler sentences (surprisal_fillers.csv). lm_words_all.csv combines the two and adds word length, Zipf frequency (wordfreq) and the corresponding values of the preceding word; it is the input to scripts/revision_surprisal_analyses.R.
 
+
+## Scripts added in the revision
+- `scripts/revision_analyses.R`: exclusion rates, random slopes, simple effects, trimming criteria, first presentations, judgments, TOEIC, verbs flagged by Nelson (2021), raw reading times, omnibus tests.
+- `scripts/revision_surprisal_analyses.R`: Table A3 models, per-model contrasts, raw-RT surprisal models, spillover and frequency controls, filler-based estimate of the surprisal-RT relation.
+- `scripts/revision_sensitivity_analyses.R`: filler-accuracy subsets, robustness of the AN vs. IN contrast with Wald confidence intervals, BIC values for the Bayes factor, predicted simple contrasts.
