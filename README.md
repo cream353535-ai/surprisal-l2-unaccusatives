@@ -1,8 +1,8 @@
-# Language-Model Surprisal and Korean L2 Sentence Processing: Animacy and Unaccusative Verb Alternation
+# Predicting L2 English Sentence Processing in Korean Learners with Language-Model Surprisal: The Roles of Animacy and Unaccusative Verb Alternation
 
 Data, stimuli, and analysis code for:
 
-> *Predicting Korean L2 Sentence Processing with Language-Model Surprisal: The Roles of Animacy and Unaccusative Verb Alternation.* (manuscript under review)
+> *Predicting L2 English Sentence Processing in Korean Learners with Language-Model Surprisal: The Roles of Animacy and Unaccusative Verb Alternation.* (manuscript under review)
 
 The study compares word-by-word self-paced reading times from 71 Korean learners of English with
 word-level surprisal and contextual entropy from six language models (GPT-2 Small/Medium/Large,
@@ -77,7 +77,7 @@ Which result table corresponds to which table/figure in the paper:
 | Tables 5, 6 (mean surprisal / entropy) | `results/05c_lm_measure_means_6model_average.csv` |
 | Table 7 (correlations) | `results/06_correlations_rt_vs_lm_measures.csv` |
 | Table 8 (baseline vs. augmented) | `results/07_trial_level_baseline_vs_augmented.csv` |
-| Table 9 (observed vs. predicted effects) | `results/revision_surprisal_analyses.txt`, block 5; AN − IN column: `results/revision_sensitivity_analyses.txt` |
+| Table 9 (observed vs. predicted effects) | `results/revision_surprisal_analyses.txt`, block 5; predicted AN − IN: `results/revision_sensitivity_analyses.txt`; observed AN − IN (101 ms): printed after the condition means in `results/revision_surprisal_analyses.txt` |
 | Table A3 (coefficients by model) | `results/05a_surprisal_cue_effects_by_model.csv` |
 | Section 4.1.1 (robustness analyses) | `results/revision_analyses.txt`, `results/revision_sensitivity_analyses.txt` |
 | Section 4.4 (raw RT, controls, filler-based estimate) | `results/revision_surprisal_analyses.txt` |

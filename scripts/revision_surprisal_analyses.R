@@ -42,6 +42,7 @@ for(mk in MODS){ d <- tg %>% left_join(lw %>% filter(model==mk) %>% select(item,
 cat("\n===== 5. filler-based link, then predicted vs observed condition effects\n")
 fl <- w %>% filter(type!="target", !is.na(rt), rt>=100, rt<=3000) %>% mutate(logrt=log(rt), subject=factor(subject), item=factor(item))
 cm <- tg %>% group_by(position, condition) %>% summarise(rt=mean(rt), logrt=mean(logrt))
+v <- subset(cm, position == "was"); cat("Observed AN-IN at was (ms):", round(v$rt[v$condition == "AN"] - v$rt[v$condition == "IN"], 1), "\n")
 obs <- function(p, dv){ x <- cm %>% filter(position==p); v <- setNames(x[[dv]], x$condition); c(anim=(v["AA"]+v["AN"]-v["IA"]-v["IN"])/2, alt=(v["AA"]+v["IA"]-v["AN"]-v["IN"])/2, int=(v["AA"]-v["IA"])-(v["AN"]-v["IN"])) }
 for(set in c("all32","gram16")){ for(mk in MODS){
   d <- fl %>% filter(set=="all32" | type=="filler_gram") %>% mutate(itemn=as.integer(as.character(item))) %>% left_join(lw %>% filter(model==mk) %>% select(item,wpos,surprisal,prev_surprisal,wlen,prev_wlen,zipf,prev_zipf,nw), by=c("itemn"="item","wpos")) %>% filter(wpos>2, wpos<nw)

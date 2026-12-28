@@ -1,11 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the associated paper."
-title: "Predicting Korean L2 Sentence Processing with Language-Model Surprisal: The Roles of Animacy and Unaccusative Verb Alternation — data and code"
+title: "Predicting L2 English Sentence Processing in Korean Learners with Language-Model Surprisal: The Roles of Animacy and Unaccusative Verb Alternation — data and code"
 authors:
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
-    affiliation: "Institute of Digital Humanities and Engineering, Kyungpook National University"
-    orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Kim"
+    given-names: "Jakyoung"
+    affiliation: "Department of English Language and Literature, Kyungpook National University"
+  - family-names: "Lee"
+    given-names: "Eunsong"
+    affiliation: "Department of English Language and Literature, Kyungpook National University"
+  - family-names: "Oh"
+    given-names: "Dongsuk"
+    affiliation: "Department of English Language and Literature, Kyungpook National University"
 year: 2026
-repository-code: "https://github.com/[username]/[repository]"
+repository-code: "https://github.com/cream353535-ai/surprisal-l2-unaccusatives"
 license: MIT
