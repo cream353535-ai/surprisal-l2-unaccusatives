@@ -72,14 +72,23 @@ rt_means <- hum %>% group_by(subject, condition, position) %>% summarise(rt = me
 write_tbl(rt_means, "02_rt_means_by_condition_position")
 
 # ------------------------------------------------------------------ 2. omnibus LMM with LRTs
-m_full <- lmer(logrt ~ anim * alt * position + (1 | subject) + (1 | pair), data = hum, REML = FALSE)
-lrt_drop <- function(model, term) {
-  reduced <- update(model, as.formula(paste(". ~ . -", term)))
-  a <- anova(reduced, model)
-  data.frame(term = term, chisq = a$Chisq[2], df = a$Df[2], p = a$`Pr(>Chisq)`[2])
-}
-omni <- bind_rows(lapply(c("anim", "alt", "anim:alt", "anim:position", "alt:position",
-                           "anim:alt:position"), function(t) lrt_drop(m_full, t)))
+# Likelihood-ratio tests of each term with the other terms kept in the model. Position is sum-coded, so the
+# tests of animacy, alternation and their interaction evaluate effects averaged over the five positions.
+# Terms are removed by dropping their columns from the model matrix: removing a lower-order term from the
+# formula while a higher-order interaction stays in the model only reparameterizes it and does not test the term.
+hum_o <- hum; hum_o$position <- factor(hum_o$position, levels = POS); contrasts(hum_o$position) <- contr.sum(length(POS))
+X <- model.matrix(~ anim * alt * position, hum_o); colnames(X) <- make.names(colnames(X))
+dd <- cbind(hum_o[, c("logrt", "subject", "pair")], X[, -1])
+fit_cols <- function(cols) lmer(as.formula(paste("logrt ~", paste(cols, collapse = " + "), "+ (1 | subject) + (1 | pair)")), data = dd, REML = FALSE)
+m_full <- fit_cols(colnames(X)[-1])
+omni_terms <- list("anim" = "^anim$", "alt" = "^alt$", "anim:alt" = "^anim\\.alt$",
+                   "anim:position" = "^anim\\.position[0-9]$", "alt:position" = "^alt\\.position[0-9]$",
+                   "anim:alt:position" = "^anim\\.alt\\.position")
+omni <- bind_rows(lapply(names(omni_terms), function(nm) {
+  drop <- grep(omni_terms[[nm]], colnames(X)[-1], value = TRUE)
+  a <- anova(fit_cols(setdiff(colnames(X)[-1], drop)), m_full)
+  data.frame(term = nm, chisq = a$Chisq[2], df = a$Df[2], p = a$`Pr(>Chisq)`[2])
+}))
 write_tbl(omni, "03_omnibus_lmm_lrt")
 
 # ------------------------------------------------------------------ 3. position-specific effects

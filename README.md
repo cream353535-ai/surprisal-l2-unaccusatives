@@ -39,8 +39,11 @@ pip install -r requirements.txt
 python scripts/compute_surprisal.py            # -> data/surprisal_long.csv
 #   python scripts/compute_surprisal.py --models gpt2-small smollm2-135m   # quick test
 
-# 3. Statistics (R >= 4.1 with dplyr, tidyr, lme4)
+# 3. Statistics (R >= 4.1 with dplyr, tidyr, lme4, lmerTest)
 Rscript scripts/analyze_surprisal.R            # -> results/*.csv
+Rscript scripts/revision_analyses.R            > results/revision_analyses.txt
+Rscript scripts/revision_surprisal_analyses.R  > results/revision_surprisal_analyses.txt
+Rscript scripts/revision_sensitivity_analyses.R > results/revision_sensitivity_analyses.txt
 
 # 4. Figures
 python scripts/make_figures.py                 # -> figures/*.pdf, *.png
@@ -68,19 +71,28 @@ Which result table corresponds to which table/figure in the paper:
 | Paper | File |
 |---|---|
 | Table 2 (RT means) | `results/02_rt_means_by_condition_position.csv` |
-| Section 4.1 omnibus LMM | `results/03_omnibus_lmm_lrt.csv` |
-| Table 3 (position effects) | `results/04a_…`, `04b_…`, `04c_…` |
-| Tables 4, 5, A1 (surprisal / entropy by condition) | `results/05a_…`, `05b_…`, `05c_…` |
-| Table 6 (correlations) | `results/06_correlations_rt_vs_lm_measures.csv` |
-| Table 7 (baseline vs. augmented) | `results/07_trial_level_baseline_vs_augmented.csv` |
+| Section 4.1 omnibus tests | `results/03_omnibus_lmm_lrt.csv` |
+| Table 3 (position effects) | `results/04a_…`, `04b_…`, `04c_…`; random-slope rows: `results/revision_analyses.txt`, block B |
+| Table 4 (exclusion rates) | `results/01_exclusion_rates.csv` |
+| Tables 5, 6 (mean surprisal / entropy) | `results/05c_lm_measure_means_6model_average.csv` |
+| Table 7 (correlations) | `results/06_correlations_rt_vs_lm_measures.csv` |
+| Table 8 (baseline vs. augmented) | `results/07_trial_level_baseline_vs_augmented.csv` |
+| Table 9 (observed vs. predicted effects) | `results/revision_surprisal_analyses.txt`, block 5; AN − IN column: `results/revision_sensitivity_analyses.txt` |
+| Table A3 (coefficients by model) | `results/05a_surprisal_cue_effects_by_model.csv` |
+| Section 4.1.1 (robustness analyses) | `results/revision_analyses.txt`, `results/revision_sensitivity_analyses.txt` |
+| Section 4.4 (raw RT, controls, filler-based estimate) | `results/revision_surprisal_analyses.txt` |
 | Figure 2 (*was* / *being* coefficients) | `results/08_was_being_current_plus_preceding_surprisal.csv` |
-| Figure 1, Figure A1 | `figures/` |
+| Figures 1, 2, A1 as in the manuscript | `figures/` (`make_paper_figures.py`; Figure A1 is written as `FigA1_surprisal_by_model_paper.png`) |
+
+The R scripts work from the CSV files in `data/`. `compute_surprisal.py` recomputes the measures for the 32 target
+sentences from the model checkpoints; the measures for the filler sentences (`data/surprisal_fillers.csv`) and the
+combined word-level file with word frequency (`data/lm_words_all.csv`) are provided as computed (see `data/README_revision.md`).
 
 ## Stimuli
 
 The target and filler sentences are taken verbatim from Appendix A (Experiment 1) of
-Nelson, P. (2021). Animacy and intransitivity in sentence processing [Doctoral dissertation, University of South Carolina]. Only the 32 target sentences are redistributed here; see the paper for
-the full citation.
+Nelson, P. (2021). Animacy and intransitivity in sentence processing [Doctoral dissertation, University of South Carolina]. The 32 target sentences and the 32 filler sentences used in the experiment are redistributed here
+(`data/stimuli.csv`, `data/stimuli_all.csv`); see the paper for the full citation.
 
 ## Citation
 

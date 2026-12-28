@@ -47,3 +47,16 @@ for(mk in unique(lw$model)){ d <- fl %>% left_join(lw %>% filter(model==mk) %>% 
   cc <- coef(summary(suppressMessages(lmer(rt~surprisal+prev_surprisal+wlen+prev_wlen+zipf+prev_zipf+wpos+(1+surprisal||subject)+(1|itemf), d, REML=FALSE))))
   pr <- lw %>% filter(model==mk, item<=32, wpos==7) %>% left_join(st,by="item") %>% mutate(pred=cc["surprisal",1]*surprisal+cc["prev_surprisal",1]*prev_surprisal) %>% group_by(condition) %>% summarise(p=mean(pred)); v<-setNames(pr$p,pr$condition)
   cat(sprintf("%-13s AN-IN %.1f ms  IA-IN %.1f ms  AA-AN %.1f ms\n", mk, v["AN"]-v["IN"], v["IA"]-v["IN"], v["AA"]-v["AN"])) }
+
+cat("\n== additional checks: random-slope versions and singular fits\n")
+SL <- logrt~anim*alt+(1+anim*alt||subject)+(1+anim||pair)
+rs <- function(lab, f, d){ m<-suppressWarnings(suppressMessages(lmerTest::lmer(f,d,REML=FALSE))); s<-as.data.frame(coef(summary(m))); cat("\n##",lab," n=",nobs(m)," singular=",isSingular(m),"\n"); print(round(s[-1,c("Estimate","Std. Error","t value","Pr(>|t|)")],4)) }
+for(p in c("was","being")){ d<-w %>% filter(type=="target",position==p,!is.na(rt),rt>=100,rt<=3000) %>% mutate(logrt=log(rt),anim=ifelse(animacy=="animate",.5,-.5),alt=ifelse(alternation=="alternating",.5,-.5),subject=factor(subject),pair=factor(pair),toeic_z=as.numeric(scale(toeic)))
+  rs(paste(p,"without break/close/shut/collapse, random slopes"), SL, filter(d,!pair%in%c(1,4,5,16)))
+  rs(paste(p,"x TOEIC, random slopes"), logrt~anim*alt*toeic_z+(1+anim*alt||subject)+(1+anim||pair), d)
+  if(p=="was"){ dn<-d %>% filter(condition%in%c("AN","IN")) %>% mutate(x=ifelse(condition=="AN",.5,-.5))
+    rs("was AN-IN raw RT, random slopes", rt~x+(1+x||subject)+(1+x||pair), dn)
+    rs("was AN-IN log RT, random slopes", logrt~x+(1+x||subject)+(1+x||pair), dn)
+    for(cc in list(c("AA","IA",TRUE),c("IA","IN",FALSE),c("AA","AN",FALSE))){ dc<-d %>% filter(condition%in%cc[1:2]) %>% mutate(x=ifelse(condition==cc[1],.5,-.5))
+      f <- if(cc[3]=="TRUE") logrt~x+(1+x||subject)+(1+x||pair) else logrt~x+(1+x||subject)+(1|pair)
+      rs(paste("was",cc[1],"-",cc[2],"log RT"), f, dc) } } }
