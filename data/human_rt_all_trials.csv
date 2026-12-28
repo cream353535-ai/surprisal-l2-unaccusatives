@@ -13362,7 +13362,7 @@ subject,trial,item,type,pair,condition,animacy,alternation,verb,presentation,wpo
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,5,Det,the,515.0,M,0,602.0,945
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,6,NP2,bank,2171.0,M,0,602.0,945
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,7,was,was,2780.0,M,0,602.0,945
-16,57,3,target,3.0,IA,inanimate,alternating,dried,1.0,8,being,being,2635.0,Z,1,291.0,945
+16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,8,being,being,2635.0,M,0,602.0,945
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,9,,robbed,535.0,M,0,602.0,945
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,10,,on,367.0,M,0,602.0,945
 16,57,4,target,4.0,IA,inanimate,alternating,closed,2.0,11,,a,370.0,M,0,602.0,945

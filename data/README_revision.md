@@ -31,3 +31,9 @@ Word-level surprisal and entropy (bits) from the six language models for the 32 
 - `scripts/revision_analyses.R`: exclusion rates, random slopes, simple effects, trimming criteria, first presentations, judgments, TOEIC, verbs flagged by Nelson (2021), raw reading times, omnibus tests.
 - `scripts/revision_surprisal_analyses.R`: Table A3 models, per-model contrasts, raw-RT surprisal models, spillover and frequency controls, filler-based estimate of the surprisal-RT relation.
 - `scripts/revision_sensitivity_analyses.R`: filler-accuracy subsets, robustness of the AN vs. IN contrast with Wald confidence intervals, BIC values for the Bayes factor, predicted simple contrasts.
+
+## Source of the reading-time files
+Both reading-time files are built from the participants' experiment logs.
+`human_rt_trials_pos4-8.csv` is the subset of `human_rt_all_trials.csv` with the 32 target sentences and word positions 4-8, so the two files contain the same values.
+One reading time is missing in the logs (participant 18, item 12, *being*); that row is omitted from `human_rt_trials_pos4-8.csv`, which therefore has 11,359 rows.
+An earlier version of the positions 4-8 file differed from the logs in seven cells (participant 1, item 6, positions 4-8; participant 18, item 12, position 8; participant 21, item 2, position 8). All analyses in the revised paper were rerun on the files given here.

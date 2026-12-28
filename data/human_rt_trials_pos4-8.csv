@@ -24,11 +24,11 @@ subject,item,condition,position,wpos,rt
 1,5,IA,NP2,6,480.0
 1,5,IA,was,7,5192.0
 1,5,IA,being,8,254.0
-1,6,IA,Verb,4,1024.0
-1,6,IA,Det,5,1820.0
-1,6,IA,NP2,6,334.0
-1,6,IA,was,7,309.0
-1,6,IA,being,8,453.0
+1,6,IA,Verb,4,1337.0
+1,6,IA,Det,5,492.0
+1,6,IA,NP2,6,723.0
+1,6,IA,was,7,858.0
+1,6,IA,being,8,930.0
 1,7,IA,Verb,4,514.0
 1,7,IA,Det,5,442.0
 1,7,IA,NP2,6,2947.0
@@ -2778,7 +2778,6 @@ subject,item,condition,position,wpos,rt
 18,12,IN,Det,5,891.0
 18,12,IN,NP2,6,1425.0
 18,12,IN,was,7,5025.0
-18,12,IN,being,8,1113.0
 18,13,IN,Verb,4,3315.0
 18,13,IN,Det,5,5941.0
 18,13,IN,NP2,6,2533.0
@@ -3208,7 +3207,7 @@ subject,item,condition,position,wpos,rt
 21,2,IA,Det,5,2294.0
 21,2,IA,NP2,6,767.0
 21,2,IA,was,7,954.0
-21,2,IA,being,8,686.0
+21,2,IA,being,8,2586.0
 21,3,IA,Verb,4,798.0
 21,3,IA,Det,5,548.0
 21,3,IA,NP2,6,595.0
