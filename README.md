@@ -22,6 +22,7 @@ scripts/
   compute_surprisal.py          computes word-level surprisal and contextual entropy from the Hugging Face checkpoints
   analyze_surprisal.R           all statistical analyses reported in the paper (lme4)
   make_figures.py               Figure 1(a), 1(b) and Appendix Figure A1
+  make_paper_figures.py         Figure 1 and Figure 2 as they appear in the manuscript
 results/                        CSV tables written by analyze_surprisal.R
 figures/                        PDF/PNG figures written by make_figures.py
 ```
@@ -43,6 +44,7 @@ Rscript scripts/analyze_surprisal.R            # -> results/*.csv
 
 # 4. Figures
 python scripts/make_figures.py                 # -> figures/*.pdf, *.png
+python scripts/make_paper_figures.py           # -> figures/Fig_human_vs_surprisal.png, Fig_coefficients_was_being.png
 ```
 
 `data/surprisal_long.csv` is included, so steps 3 and 4 can be run without step 2.
